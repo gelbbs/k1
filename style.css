@@ -32,9 +32,156 @@ html {
     font-family: 'TT Lakes';
     color: #1B1C21;
 } 
-p, h1, ul {
+p, h1, ul, ol {
     margin: 0;
     padding: 0;
+}
+li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+a {
+    all: unset;
+
+}
+button {
+  background: none;  
+  border: none;      
+  padding: 0;        
+  margin: 0;         
+  font: inherit;    
+  color: inherit;    
+  cursor: pointer;   
+  outline: none;     
+}
+
+
+.burger {
+    height: 100%;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0px;
+    left: -100vw;
+    background-color: white;  
+    box-shadow: 16px 0px 52px 0px #0E185033, 
+        -2px 0px 4px 0px #454F7E05;
+    padding: 24px;
+    gap: 48px;
+    box-sizing: border-box;
+    transition: left 0.5s ease;
+
+}
+#burger__checkbox {
+    display: none;
+}
+#burger__checkbox:checked ~ .burger {
+    left:0;    
+}
+.burger__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px
+
+}
+.burger__list-item {
+    font-family: TT Lakes;
+    font-weight: 500;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+.burger__list-item:hover {
+    opacity: 50%;
+}
+.burger__list-item_active:hover{
+    opacity: 100%;
+}
+.button__lang:hover {
+    opacity: 50%;
+}
+.button__lang_active:hover{
+    opacity: 100%;
+}
+.burger__footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+.burger__mail{
+    font-family: TT Lakes;
+    font-weight: 500;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+
+}
+.burger__number{
+    font-family: TT Lakes;
+    font-weight: 700;
+    font-size: 24px;
+    leading-trim: NONE;
+    line-height: 32px;
+    letter-spacing: -0.6px;
+
+}
+.button__lang{
+   font-family: TT Lakes;
+    font-weight: 500;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    transition: opacity 0.5s ease;
+ 
+}
+.footer__icon-list {
+    display: flex;
+    
+    gap: 16px;
+}
+
+.burger__contacts {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.burger__list-item_active, .button__lang_active {
+    color:#7E7E82;
+}
+.burger__list-item_active {
+    display: flex;
+    align-items: center;
+}
+.burger__list-item_active::before {
+    display: block;
+    margin-left: -24px;
+    margin-right: 20px;
+    height: 30px;
+    width: 2px;
+    content: '';
+    background-color: #41F6D7 ;
+    border: 1px solid #41F6D7;
+    border-radius: 0 8px  8px 0;
+}
+
+.header__icon-list {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header__icon-list >:last-child {
+    margin-left: auto;
 }
 
 .header__list {
@@ -51,6 +198,7 @@ p, h1, ul {
     align-items: center;
     gap: 16px;
 }
+
 .header__container2 button:nth-child(1){
     order:1
 }
@@ -91,10 +239,17 @@ p, h1, ul {
     border: none;
     background-color: #FFFFFF;
 }
-.button__img:hover{
-  border-radius: 50%;  
-  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+.button__img{
+    cursor: pointer;
+    border-radius: 50%;  
+    transition: 0.5s ease;
+}
+.button__img_logo{
+        border-radius: 0%;  
 
+}
+.button__img:hover{
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
 }
 .title__button:hover .button__img{
   border-radius: 50%;  
@@ -142,13 +297,18 @@ p, h1, ul {
     white-space: nowrap;
     padding: 8px 16px;
     font-family: TT Lakes;
-    font-weight: 500;
+    font-wseight: 500;
     font-size: 16px;
     leading-trim: NONE;
     line-height: 24px;
     letter-spacing: -0.2px;
     color: #7E7E82;
-    border: 2px solid rgba(0, 0, 0, 0.0);
+    border: 2px solid transparent;
+    transition: border 0.5s ease;
+    cursor: pointer;
+    border-radius: 6px;
+    bor
+
 }
 .nav__item a {
     all: unset
@@ -156,7 +316,6 @@ p, h1, ul {
 }
 .nav__item:hover{
 border: 2px solid rgba(255, 62, 121, 0.5) ;
-border-radius: 6px;
 }
 
 .nav__item_active {
@@ -205,6 +364,7 @@ background-color: #FFFFFF;
     leading-trim: NONE;
     line-height: 24px;
     letter-spacing: -0.2px;
+    transition: color 0.5s ease;
 
 
 }
